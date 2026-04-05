@@ -1,13 +1,13 @@
 package com.noice.LMS.controller;
 
 import com.noice.LMS.modal.Genre;
+import com.noice.LMS.payload.dto.GenreDTO;
 import com.noice.LMS.service.GenreService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -17,8 +17,16 @@ public class GenreController {
     private final GenreService genreService;
 
     @PostMapping("/create")
-    public ResponseEntity<Genre> addGenre(@RequestBody Genre genre) {
-        Genre createdGenre = genreService.createGenre(genre);
+    public ResponseEntity<GenreDTO> addGenre(@RequestBody GenreDTO genre) {
+        GenreDTO createdGenre = genreService.createGenre(genre);
         return ResponseEntity.ok(createdGenre);
+        //return null;
+    }
+
+    @GetMapping()
+    public ResponseEntity<?> getAllGenre() {
+        List<GenreDTO> genres = genreService.getAllGenres();
+        return ResponseEntity.ok(genres);
+        //return null;
     }
 }
