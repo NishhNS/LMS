@@ -6,6 +6,7 @@ import com.noice.LMS.repository.GenreRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
@@ -65,4 +66,24 @@ public class GenreMapper {
         }
     }
 
+    public void updateEntityFromDTO(GenreDTO dto, Genre genre){
+        if(dto == null || genre == null){
+            return ;
+        }
+        genre.setCode(dto.getCode());
+        genre.setName(dto.getName());
+        genre.setDescription(dto.getDescription());
+        genre.setDisplayOrder(dto.getDisplayOrder() != null ? dto.getDisplayOrder() : 0);
+        if(dto.getActive() != null){
+            genre.setActive(dto.getActive());
+        }
+        if(dto.getParentGenreId() != null) {
+            genreRepository.findById(dto.getParentGenreId())
+                    .ifPresent(genre::setParentGenre);
+        }
+    }
+
+    public List<GenreDTO> toDtoList(List<Genre> genreList){
+        return genreList.stream().map(genre -> toDTO(genre)).collect(Collectors.toList());
+    }
 }

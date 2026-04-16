@@ -1,5 +1,6 @@
 package com.noice.LMS.service;
 
+import com.noice.LMS.exception.GenreException;
 import com.noice.LMS.modal.Genre;
 import com.noice.LMS.payload.dto.GenreDTO;
 import org.springframework.data.domain.Page;
@@ -13,13 +14,13 @@ public interface GenreService {
 
     List<GenreDTO> getAllGenres();
 
-    GenreDTO getGenreById(Long genreId);
+    GenreDTO getGenreById(Long genreId) throws GenreException;
 
-    GenreDTO updateGenre(Long genreId, GenreDTO genre);
+    GenreDTO updateGenre(Long genreId, GenreDTO genre) throws GenreException;
 
-    void deleteGenre(Long genreId);
+    void deleteGenre(Long genreId) throws GenreException;
 
-    void hardDeleteGenre(Long genreId);
+    void hardDeleteGenre(Long genreId) throws GenreException;
 
     List<GenreDTO> getAllActiveGenresWithSubGenres();
 

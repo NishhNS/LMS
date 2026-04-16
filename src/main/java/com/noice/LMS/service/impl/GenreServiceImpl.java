@@ -1,5 +1,6 @@
 package com.noice.LMS.service.impl;
 
+import com.noice.LMS.exception.GenreException;
 import com.noice.LMS.mapper.GenreMapper;
 import com.noice.LMS.modal.Genre;
 import com.noice.LMS.payload.dto.GenreDTO;
@@ -34,43 +35,64 @@ public class GenreServiceImpl implements GenreService {
     }
 
     @Override
-    public GenreDTO getGenreById(Long genreId) {
-        return null;
+    public GenreDTO getGenreById(Long genreId) throws GenreException {
+        Genre genre = genreRepository.findById(genreId).orElseThrow(
+                ()-> new GenreException("GenreNotFound")
+        );
+        return genreMapper.toDTO(genre);
     }
 
     @Override
-    public GenreDTO updateGenre(Long genreId, GenreDTO genre) {
-        return null;
+    public GenreDTO updateGenre(Long genreId, GenreDTO genre) throws GenreException {
+        Genre exist = genreRepository.findById(genreId).orElseThrow(
+                ()-> new GenreException("GenreNotFound")
+        );
+        genreMapper.updateEntityFromDTO(genre, exist);
+
+        Genre updated = genreRepository.save(exist);
+
+        return genreMapper.toDTO(updated);
     }
 
     @Override
-    public void deleteGenre(Long genreId) {
-
+    public void deleteGenre(Long genreId) throws GenreException {
+        Genre exist = genreRepository.findById(genreId).orElseThrow(
+                ()-> new GenreException("GenreNotFound")
+        );
+        exist.setActive(false);
+        genreRepository.save(exist);
     }
 
     @Override
-    public void hardDeleteGenre(Long genreId) {
-
+    public void hardDeleteGenre(Long genreId) throws GenreException {
+        Genre exist = genreRepository.findById(genreId).orElseThrow(
+                ()-> new GenreException("GenreNotFound")
+        );
+        genreRepository.delete(exist);
     }
 
     @Override
     public List<GenreDTO> getAllActiveGenresWithSubGenres() {
-        return List.of();
+        List<Genre> topLevelGenres = genreRepository.findByParentGenreIsNullAndActiveTrueOrderByDisplayOrderAsc();
+
+        return genreMapper.toDtoList(topLevelGenres);
     }
 
     @Override
     public List<GenreDTO> getTopLevelGenres() {
-        return List.of();
+        List<Genre> topLevelGenres = genreRepository.findByParentGenreIsNullAndActiveTrueOrderByDisplayOrderAsc();
+
+        return genreMapper.toDtoList(topLevelGenres);
     }
 
     @Override
     public long getTotalActiveGenres() {
-        return 0;
+        return genreRepository.countByActiveTrue();
     }
 
     @Override
     public long getBookCountByGenre(Long genreId) {
-        return 0;
+        return genreRepository.countBooksByGenreId(genreId);
     }
 
 
