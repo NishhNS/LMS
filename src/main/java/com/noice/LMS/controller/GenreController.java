@@ -33,7 +33,7 @@ public class GenreController {
     }
 
     @GetMapping("/{genreId}")
-    public ResponseEntity<?> getGenreById(@RequestParam("genreId") Long genreId) throws GenreException {
+    public ResponseEntity<?> getGenreById(@PathVariable("genreId") Long genreId) throws GenreException {
         GenreDTO genres = genreService.getGenreById(genreId);
         return ResponseEntity.ok(genres);
     }
@@ -45,13 +45,13 @@ public class GenreController {
     }
 
     @DeleteMapping("/{genreId}")
-    public ResponseEntity<?> deleteGenre(@RequestParam("genreId") Long genreId) throws GenreException {
+    public ResponseEntity<?> deleteGenre(@PathVariable("genreId") Long genreId) throws GenreException {
         genreService.deleteGenre(genreId);
         return ResponseEntity.ok(new ApiResponse("Genre Soft-Deleted", true));
     }
 
     @DeleteMapping("/{genreId}/hard")
-    public ResponseEntity<?> hardDeleteGenre(@RequestParam("genreId") Long genreId) throws GenreException {
+    public ResponseEntity<?> hardDeleteGenre(@PathVariable("genreId") Long genreId) throws GenreException {
         genreService.hardDeleteGenre(genreId);
         return ResponseEntity.ok(new ApiResponse("Genre Hard-Deleted", true));
     }
